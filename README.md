@@ -31,14 +31,40 @@ llm keys set bedrock
 # paste access_key:secret_key here
 ```
 
+As an alternative, you can provide AWS_BEARER_TOKEN_BEDROCK environment variable (see [Use an Amazon Bedrock API key](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-use.html))
+
+```bash
+export AWS_BEARER_TOKEN_BEDROCK=<your api key>
+```
+
 ## Usage
 
-Run `llm models` to see the list of models. The [Amazon Nova](https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/) models are:
+Run `llm models` to see the list of models. The [Amazon Nova](https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/) models are available through regional inference profiles.
 
+### Available Models
+
+The plugin supports all regional inference profiles for Amazon Nova models. **The models available to you are automatically filtered based on your AWS region**:
+
+#### US Region Models (default)
 - `us.amazon.nova-micro-v1:0` (alias: `nova-micro`) - cheapest and fastest, text only
 - `us.amazon.nova-lite-v1:0` (alias: `nova-lite`) - can handle text, images and PDFs
 - `us.amazon.nova-pro-v1:0` (alias: `nova-pro`) - can handle text, images and PDFs, second best
 - `us.amazon.nova-premier-v1:0` (alias: `nova-premier`) - can handle text, images and PDFs, best and most expensive
+
+#### EU Region Models
+- `eu.amazon.nova-micro-v1:0` (alias: `nova-micro`) - text only
+- `eu.amazon.nova-lite-v1:0` (alias: `nova-lite`) - can handle text, images and PDFs
+- `eu.amazon.nova-pro-v1:0` (alias: `nova-pro`) - can handle text, images and PDFs
+
+#### APAC Region Models
+- `apac.amazon.nova-micro-v1:0` (alias: `nova-micro`) - text only
+- `apac.amazon.nova-lite-v1:0` (alias: `nova-lite`) - can handle text, images and PDFs
+- `apac.amazon.nova-pro-v1:0` (alias: `nova-pro`) - can handle text, images and PDFs
+
+#### Canada Region Models
+- `ca.amazon.nova-lite-v1:0` (alias: `nova-lite`) - can handle text, images and PDFs
+
+**Region Detection**: The plugin automatically detects your AWS region from the `AWS_REGION` environment variable (defaults to `us-west-2`) and only registers the models available in that region's inference profile. For example, if you're using an EU region (`eu-west-1`, `eu-central-1`, etc.), only the EU models will be available.
 
 Run a prompt like this:
 

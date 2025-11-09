@@ -3,14 +3,42 @@ import llm
 import os
 import pathlib
 
-MODELS = (
+ALL_MODELS = (
     # model_id, alias, supports_attachments
+    # US region models
     ("us.amazon.nova-micro-v1:0", "nova-micro", False),
     ("us.amazon.nova-lite-v1:0", "nova-lite", True),
     ("us.amazon.nova-pro-v1:0", "nova-pro", True),
     ("us.amazon.nova-premier-v1:0", "nova-premier", True),
+    # EU region models
+    ("eu.amazon.nova-micro-v1:0", "nova-micro", False),
+    ("eu.amazon.nova-lite-v1:0", "nova-lite", True),
+    ("eu.amazon.nova-pro-v1:0", "nova-pro", True),
+    # APAC region models
+    ("apac.amazon.nova-micro-v1:0", "nova-micro", False),
+    ("apac.amazon.nova-lite-v1:0", "nova-lite", True),
+    ("apac.amazon.nova-pro-v1:0", "nova-pro", True),
+    # Canada region model
+    ("ca.amazon.nova-lite-v1:0", "nova-lite", True),
 )
 AWS_REGION = os.environ["AWS_REGION"] if "AWS_REGION" in os.environ else "us-west-2"
+
+# Filter models based on region
+def _get_region_prefix():
+    """Determine region prefix (us/eu/apac/ca) based on AWS_REGION"""
+    if AWS_REGION.startswith("eu-"):
+        return "eu"
+    elif AWS_REGION.startswith("ap-"):
+        return "apac"
+    elif AWS_REGION.startswith("ca-"):
+        return "ca"
+    return "us"
+
+MODELS = tuple(
+    (model_id, alias, supports_attachments)
+    for model_id, alias, supports_attachments in ALL_MODELS
+    if model_id.startswith(f"{_get_region_prefix()}.")
+)
 
 
 @llm.hookimpl
