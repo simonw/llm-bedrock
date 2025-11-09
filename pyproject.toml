@@ -11,7 +11,7 @@ classifiers = [
 requires-python = ">=3.9"
 dependencies = [
     "llm>=0.19",
-    "boto3>=1.35.74"
+    "boto3>=1.40.69"
 ]
 
 [build-system]
